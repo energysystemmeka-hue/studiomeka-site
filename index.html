@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Deep · Studio MeKa</title>
+<meta name="description" content="Little Deep: telefonunda yaşayan, rahatlatıcı bir akvaryum. A calm aquarium game by Studio MeKa.">
+<meta name="theme-color" content="#1a62b4">
+<meta property="og:title" content="Little Deep">
+<meta property="og:description" content="Telefonunda yaşayan, rahatlatıcı bir akvaryum.">
+<meta property="og:image" content="https://studiomeka.com/banner.png">
+<meta property="og:url" content="https://studiomeka.com/">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="g/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face { font-family: Fredoka; src: url(g/Fredoka.ttf); font-weight: 300 700; font-display: swap; }
+:root { --yazi: #f6f0df; --soluk: #bfd6ea; --altin: #ffd469; --koyu: #43260a; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: #020a1a; }
+/* sayfa aşağı indikçe deniz derinleşir */
+body { margin: 0; color: var(--yazi); font: 500 18px/1.6 Fredoka, system-ui, sans-serif; overflow-x: hidden;
+	background: linear-gradient(#2f8fd8 0, #1a62b4 420px, #0c3c80 1100px, #062350 2100px, #030f28 3300px, #020a1a 100%); }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--altin); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--altin); outline-offset: 4px; border-radius: 8px; }
+.sar { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h2 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; font-weight: 600; margin: 0 0 16px; text-wrap: balance; }
+h2 em { font-style: normal; color: var(--altin); }
+p { margin: 0 0 14px; max-width: 54ch; color: #e3edf5; }
+
+header { position: absolute; z-index: 3; left: 0; right: 0; top: 0; }
+header .sar { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+header b { font-weight: 600; font-size: 20px; }
+#dil { font: inherit; font-size: 16px; color: var(--yazi); background: #04204a66; border: 1.5px solid #ffffff55; border-radius: 99px; padding: 8px 18px; cursor: pointer; min-height: 44px; }
+#dil:hover { background: #04204aaa; }
+
+.bas { position: relative; overflow: hidden; padding: 96px 0 72px; }
+.isin { position: absolute; inset: 0; pointer-events: none; filter: blur(18px); opacity: .5; -webkit-mask: linear-gradient(#000 40%, transparent 92%); mask: linear-gradient(#000 40%, transparent 92%);
+	background: conic-gradient(from 150deg at 50% -18%, transparent 0 6deg, #d7f1ff66 11deg, transparent 17deg 24deg, #d7f1ff55 30deg, transparent 37deg 44deg, #d7f1ff4d 50deg, transparent 60deg); }
+.bas .sar { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.logo { width: min(560px, 100%); margin: 0 0 10px -18px; }
+.bas h1 { font-size: clamp(30px, 4.2vw, 46px); line-height: 1.12; font-weight: 600; margin: 0 0 14px; text-wrap: balance; }
+.yakinda { display: inline-block; margin-top: 12px; padding: 13px 26px 15px; border-radius: 26px; background: linear-gradient(#ffe694, #f0a935); color: var(--koyu); box-shadow: 0 6px 0 #a9661a; font-weight: 600; font-size: 22px; line-height: 1.2; }
+.yakinda small { display: block; font-size: 16px; font-weight: 500; }
+
+.tel { width: min(300px, 74vw); margin: 0 auto; border-radius: 44px; padding: 9px; background: linear-gradient(135deg, #66718c, #171c29 30% 70%, #66718c); box-shadow: 0 30px 70px #00102c99; }
+.tel > * { width: 100%; border-radius: 36px; aspect-ratio: 9 / 16; object-fit: cover; }
+
+.balik { position: absolute; z-index: 0; pointer-events: none; left: 0; animation: yuz var(--s) linear var(--g) infinite; will-change: transform; }
+.balik img { width: 100%; animation: sal 1.1s ease-in-out infinite alternate; }
+.balik.sol { animation-name: yuz-sol; }
+@keyframes yuz { from { transform: translate(-260px, 0); } 50% { transform: translate(50vw, -26px); } to { transform: translate(calc(100vw + 60px), 0); } }
+@keyframes yuz-sol { from { transform: translate(calc(100vw + 60px), 0) scaleX(-1); } 50% { transform: translate(50vw, 22px) scaleX(-1); } to { transform: translate(-260px, 0) scaleX(-1); } }
+@keyframes sal { from { transform: rotate(-2.5deg) skewY(-2deg); } to { transform: rotate(2.5deg) skewY(2deg); } }
+
+section { padding: 84px 0; }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.iki.ters > :first-child { order: 2; }
+
+.turler { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 34px; align-items: center; justify-items: center; margin-top: 40px; }
+.turler img { max-height: 150px; width: auto; max-width: 100%; animation: sal 1.5s ease-in-out infinite alternate; }
+.turler img:nth-child(2n) { animation-delay: -.8s; animation-duration: 1.9s; }
+.turler img:nth-child(3n) { animation-delay: -.4s; animation-duration: 1.7s; }
+
+.temalar { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 34px max(24px, calc((100vw - 1072px) / 2)) 20px; scrollbar-color: #ffd46988 transparent; }
+.temalar figure { flex: 0 0 218px; margin: 0; scroll-snap-align: center; }
+.temalar img { width: 100%; border-radius: 24px; border: 3px solid #e9c46a; }
+.temalar figcaption { text-align: center; margin-top: 10px; color: var(--soluk); }
+
+.film { max-width: 430px; width: 100%; margin: 0 auto; border-radius: 28px; aspect-ratio: 4 / 5; background: #04132e; }
+.destek a { font-size: clamp(22px, 3.4vw, 32px); font-weight: 600; overflow-wrap: anywhere; }
+footer { padding: 30px 0 46px; font-size: 16px; color: var(--soluk); }
+footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between; border-top: 1px solid #ffffff22; padding-top: 24px; }
+
+@media (max-width: 800px) {
+	section { padding: 56px 0; }
+	.bas { padding: 84px 0 48px; }
+	.bas .sar, .iki { grid-template-columns: 1fr; gap: 34px; }
+	.iki.ters > :first-child { order: 0; }
+	.logo { margin: 0 auto 6px; }
+	.bas .soz { text-align: center; }
+	.bas .soz p { margin-inline: auto; }
+	.turler { grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
+	.turler img { max-height: 110px; }
+	.turler img:last-child { display: none; }
+	.temalar figure { flex-basis: 180px; }
+	.balik { scale: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	.balik { display: none; }
+	.turler img { animation: none; }
+}
+</style>
+</head>
+<body>
+<header><div class="sar"><b>Studio MeKa</b><button id="dil" type="button" lang="en">English</button></div></header>
+
+<main>
+<div class="bas">
+	<div class="isin"></div>
+	<div class="balik" style="--s:26s;--g:-6s;top:86%;width:170px"><img src="g/balik0.webp" alt=""></div>
+	<div class="balik" style="--s:19s;--g:-12s;top:13%;width:130px"><img src="g/balik1.webp" alt=""></div>
+	<div class="balik sol" style="--s:34s;--g:-21s;top:74%;width:110px"><img src="g/balik2.webp" alt=""></div>
+	<div class="sar">
+		<div class="soz">
+			<img class="logo" src="g/logo.webp" width="1080" height="620" alt="Little Deep">
+			<h1 data-en="A living aquarium in your pocket">Telefonunda yaşayan bir akvaryum</h1>
+			<p data-en="Feed your fish, watch them grow, decorate their home. No rush, no losing. Just a calm little sea of your own.">Balıklarını besle, büyümelerini izle, evlerini süsle. Acele yok, kaybetmek yok. Yalnız sana ait küçük, sakin bir deniz.</p>
+			<div class="yakinda" data-en="<small>Coming soon to</small>Google Play and App Store"><small>Yakında</small>Google Play ve App Store'da</div>
+		</div>
+		<div class="tel"><video src="g/gece.mp4" poster="g/gece.webp" autoplay muted loop playsinline aria-label="Little Deep"></video></div>
+	</div>
+</div>
+
+<section><div class="sar iki ters">
+	<div>
+		<h2 data-en="Look after them, <em>watch them grow</em>">Onlara bak, <em>büyüsünler</em></h2>
+		<p data-en="Tiny fry grow up while you go about your day. Drop some food, wipe the glass, give them a name. If you are away for a while, nobody dies; they just wait for you.">Sen gününe devam ederken minik yavrular büyür. Yem at, camı sil, ad ver. Bir süre uğrayamazsan balıkların ölmez, seni bekler.</p>
+	</div>
+	<div class="tel"><img src="g/besle.webp" alt="" loading="lazy"></div>
+</div></section>
+
+<section><div class="sar">
+	<h2 data-en="<em>35 species</em> to meet"><em>35 tür</em> seni bekliyor</h2>
+	<p data-en="Pair them up to hatch rare colors, or bring two species together and discover a hybrid nobody sells. Every find goes in your fish book.">Yavrulat, nadir renkleri bul. İki farklı türü bir araya getir, mağazada satılmayan melezleri keşfet. Bulduğun her balık defterine işlenir.</p>
+	<div class="turler">
+		<img src="g/balik0.webp" alt=""><img src="g/balik3.webp" alt=""><img src="g/balik5.webp" alt=""><img src="g/balik4.webp" alt=""><img src="g/balik1.webp" alt="">
+		<img src="g/balik7.webp" alt=""><img src="g/balik9.webp" alt=""><img src="g/balik2.webp" alt=""><img src="g/balik6.webp" alt=""><img src="g/balik8.webp" alt="">
+	</div>
+</div></section>
+
+<section style="padding-bottom:60px"><div class="sar">
+	<h2 data-en="Build <em>your own</em> seabed">Denizin dibini <em>sen kur</em></h2>
+	<p data-en="A sunken ship, a kelp forest, a pearl bay. Pick a theme, then place corals, castles and lanterns wherever you like.">Batık gemi, yosun ormanı, inci koyu. Temanı seç; mercanları, kaleleri, fenerleri istediğin yere koy.</p>
+</div>
+<div class="temalar" tabindex="0" aria-label="Temalar / Themes">
+	<figure><img src="g/gemi.webp" alt="" loading="lazy"><figcaption data-en="Sunken ship">Batık gemi</figcaption></figure>
+	<figure><img src="g/orman.webp" alt="" loading="lazy"><figcaption data-en="Kelp forest">Yosun ormanı</figcaption></figure>
+	<figure><img src="g/buz.webp" alt="" loading="lazy"><figcaption data-en="Polar waters">Kutup suları</figcaption></figure>
+	<figure><img src="g/lav.webp" alt="" loading="lazy"><figcaption data-en="Fire rocks">Ateş kayalıkları</figcaption></figure>
+	<figure><img src="g/hazine.webp" alt="" loading="lazy"><figcaption data-en="Sunken treasure">Batık hazine</figcaption></figure>
+	<figure><img src="g/inci.webp" alt="" loading="lazy"><figcaption data-en="Pearl bay">İnci koyu</figcaption></figure>
+</div></section>
+
+<section><div class="sar iki">
+	<video class="film" src="g/tanitim.mp4" poster="g/tanitim.webp" controls playsinline preload="none" aria-label="Little Deep tanıtım videosu / trailer"></video>
+	<div>
+		<h2 data-en="It <em>glows</em> at night">Geceleri <em>ışıldar</em></h2>
+		<p data-en="The light follows the real sunrise and sunset. When it gets dark outside, the glowing fish come out.">Işık, gerçek gün doğumunu ve batımını izler. Dışarısı kararınca ışıyan balıklar ortaya çıkar.</p>
+		<p data-en="On Android you can also set your aquarium as a live wallpaper, so your fish swim behind your apps.">Android'de akvaryumunu canlı duvar kâğıdı da yapabilirsin; balıkların ana ekranında yüzer.</p>
+	</div>
+</div></section>
+
+<section class="destek" id="destek"><div class="sar">
+	<h2 data-en="Write to us">Bize yaz</h2>
+	<p data-en="A question, an idea, something broken? We read every email.">Sorun, fikrin ya da çalışmayan bir şey mi var? Her e-postayı okuyoruz.</p>
+	<a href="mailto:support@studiomeka.com">support@studiomeka.com</a>
+</div></section>
+</main>
+
+<footer><div class="sar"><span>© 2026 Studio MeKa</span><a href="privacy.html" data-en="Privacy policy">Gizlilik politikası</a></div></footer>
+
+<script>
+const cev = [...document.querySelectorAll('[data-en]')].map(e => [e, e.innerHTML, e.dataset.en]), dug = document.getElementById('dil');
+function dil(d) {
+	document.documentElement.lang = d;
+	for (const [e, tr, en] of cev) e.innerHTML = d === 'en' ? en : tr;
+	dug.textContent = d === 'en' ? 'Türkçe' : 'English'; dug.lang = d === 'en' ? 'tr' : 'en';
+}
+let sec = null; try { sec = localStorage.dil; } catch {}
+dil(sec || ((navigator.language || 'tr').startsWith('tr') ? 'tr' : 'en'));
+dug.onclick = () => { const d = document.documentElement.lang === 'en' ? 'tr' : 'en'; dil(d); try { localStorage.dil = d; } catch {} };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.tel video').pause();
+</script>
+</body>
+</html>
