@@ -6,11 +6,17 @@
 <title>Little Deep · Studio MeKa</title>
 <meta name="description" content="Little Deep: telefonunda yaşayan, rahatlatıcı bir akvaryum. A calm aquarium game by Studio MeKa.">
 <meta name="theme-color" content="#1a62b4">
+<link rel="canonical" href="https://studiomeka.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio MeKa">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Little Deep">
 <meta property="og:description" content="Telefonunda yaşayan, rahatlatıcı bir akvaryum.">
 <meta property="og:image" content="https://studiomeka.com/banner.png">
 <meta property="og:url" content="https://studiomeka.com/">
 <link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Little Deep","url":"https://studiomeka.com/","image":"https://studiomeka.com/banner.png","description":"A calm aquarium game for your phone.","genre":"Simulation","gamePlatform":["Android","iOS"],"inLanguage":["tr","en"],"publisher":{"@type":"Organization","name":"Studio MeKa","url":"https://studiomeka.com/","email":"support@studiomeka.com"}}</script>
 <link rel="preload" href="g/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 @font-face { font-family: Fredoka; src: url(g/Fredoka.ttf); font-weight: 300 700; font-display: swap; }
@@ -67,12 +73,65 @@ section { padding: 84px 0; }
 .temalar img { width: 100%; border-radius: 24px; border: 3px solid #e9c46a; }
 .temalar figcaption { text-align: center; margin-top: 10px; color: var(--soluk); }
 
+header nav { display: flex; gap: 30px; margin-left: auto; margin-right: 30px; }
+header nav a { color: var(--yazi); text-decoration: none; padding: 10px 0; }
+header nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--altin); }
+section, #turler, #temalar { scroll-margin-top: 20px; }
+.altin { font: 600 20px/1.2 Fredoka, system-ui, sans-serif; color: var(--koyu); background: linear-gradient(#ffe694, #f0a935); border: 0; border-radius: 26px; box-shadow: 0 5px 0 #a9661a; padding: 14px 28px 16px; min-height: 52px; cursor: pointer; }
+.altin:active { transform: translateY(3px); box-shadow: 0 2px 0 #a9661a; }
+
+/* melez denemesi */
+.yuva { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; text-align: center; min-height: 330px; }
+.yuva figure { margin: 0; }
+.yuva figure > div { height: 190px; display: grid; place-items: center; }
+.yuva img { max-height: 170px; max-width: 92%; animation: sal 1.6s ease-in-out infinite alternate; }
+.yuva .es2 > div { transform: scaleX(-1); }
+.yuva figcaption { font-weight: 600; min-height: 1.6em; }
+#yumurta { position: relative; width: 100%; height: 250px; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 30px; }
+#yumurta svg { position: absolute; inset: 0; margin: auto; width: 150px; height: 190px; overflow: visible; }
+#yumurta svg g { transition: transform .9s cubic-bezier(.2, .7, .3, 1), opacity .9s; transform-origin: 60px 80px; }
+#yumurta:hover svg { transform: rotate(-3deg); }
+#yumurta img { position: absolute; inset: 0; margin: auto; max-height: 230px; max-width: 100%; opacity: 0; scale: .35; }
+.cikti #yumurta img { opacity: 1; scale: 1; transition: opacity .7s .15s, scale .9s .15s cubic-bezier(.2, 1.3, .4, 1); }
+.cikti #yumurta .ust { transform: translate(-46px, -74px) rotate(-38deg); opacity: 0; }
+.cikti #yumurta .alt { transform: translateY(70px); opacity: 0; }
+.cikti #yumurta { cursor: default; }
+.ortala { text-align: center; }
+.ortala p { margin-inline: auto; }
+
+/* nefes */
+.nefes { position: relative; width: min(360px, 78vw); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
+.nefes i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #9fe6ff66; background: radial-gradient(#3fa9d82e 30%, #3fa9d800 72%); animation: nefes 10s ease-in-out infinite; }
+.nefes i + i { inset: 9%; border-color: #9fe6ff99; }
+.nefes span { grid-area: 1 / 1; font-size: 26px; font-weight: 600; opacity: 0; animation: al 10s ease-in-out infinite; }
+.nefes span + span { animation-name: ver; }
+@keyframes nefes { 0%, 100% { transform: scale(.56); } 40% { transform: scale(1); } }
+@keyframes al { 0%, 40%, 100% { opacity: 0; } 8%, 32% { opacity: 1; } }
+@keyframes ver { 0%, 42%, 100% { opacity: 0; } 52%, 88% { opacity: 1; } }
+
+.sorular { max-width: 780px; }
+details { border-bottom: 1px solid #ffffff26; }
+summary { cursor: pointer; padding: 20px 44px 20px 0; font-size: 21px; font-weight: 600; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 10px; top: 29px; width: 10px; height: 10px; border: solid var(--altin); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .25s; }
+[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+summary:focus-visible { outline: 3px solid var(--altin); border-radius: 8px; }
+details p { padding-bottom: 10px; max-width: 62ch; }
+
 .film { max-width: 430px; width: 100%; margin: 0 auto; border-radius: 28px; aspect-ratio: 4 / 5; background: #04132e; }
 .destek a { font-size: clamp(22px, 3.4vw, 32px); font-weight: 600; overflow-wrap: anywhere; }
 footer { padding: 30px 0 46px; font-size: 16px; color: var(--soluk); }
 footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between; border-top: 1px solid #ffffff22; padding-top: 24px; }
 
 @media (max-width: 800px) {
+	header nav { display: none; }
+	.yuva { min-height: 230px; }
+	.yuva figure > div { height: 110px; }
+	.yuva img { max-height: 92px; }
+	#yumurta { height: 190px; }
+	#yumurta svg { width: 96px; height: 124px; }
+	#yumurta img { max-height: 120px; max-width: 88%; }
+	.yuva figcaption { font-size: 16px; }
 	section { padding: 56px 0; }
 	.bas { padding: 84px 0 48px; }
 	.bas .sar, .iki { grid-template-columns: 1fr; gap: 34px; }
@@ -89,12 +148,14 @@ footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: sp
 @media (prefers-reduced-motion: reduce) {
 	html { scroll-behavior: auto; }
 	.balik { display: none; }
-	.turler img { animation: none; }
+	.turler img, .yuva img, .nefes i { animation: none; }
+	.nefes span { animation: none; }
+	.nefes span:first-of-type { opacity: 1; }
 }
 </style>
 </head>
 <body>
-<header><div class="sar"><b>Studio MeKa</b><button id="dil" type="button" lang="en">English</button></div></header>
+<header><div class="sar"><b>Studio MeKa</b><nav><a href="#turler" data-en="Fish">Balıklar</a><a href="#temalar" data-en="Themes">Temalar</a><a href="#rahatla" data-en="Relax">Rahatla</a><a href="#sorular" data-en="Questions">Sorular</a></nav><button id="dil" type="button" lang="en">English</button></div></header>
 
 <main>
 <div class="bas">
@@ -121,7 +182,7 @@ footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: sp
 	<div class="tel"><img src="g/besle.webp" alt="" loading="lazy"></div>
 </div></section>
 
-<section><div class="sar">
+<section id="turler"><div class="sar">
 	<h2 data-en="<em>35 species</em> to meet"><em>35 tür</em> seni bekliyor</h2>
 	<p data-en="Pair them up to hatch rare colors, or bring two species together and discover a hybrid nobody sells. Every find goes in your fish book.">Yavrulat, nadir renkleri bul. İki farklı türü bir araya getir, mağazada satılmayan melezleri keşfet. Bulduğun her balık defterine işlenir.</p>
 	<div class="turler">
@@ -130,7 +191,28 @@ footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: sp
 	</div>
 </div></section>
 
-<section style="padding-bottom:60px"><div class="sar">
+<section><div class="sar ortala">
+	<h2 data-en="What will <em>hatch</em>?">Yumurtadan <em>ne çıkar</em>?</h2>
+	<p data-en="Two different species had an egg. Tap it and see.">İki farklı türün bir yumurtası oldu. Dokun, gör.</p>
+	<div class="yuva" id="yuva">
+		<figure><div><img id="es1" src="g/m_pirpir.webp" alt=""></div><figcaption id="ad1"></figcaption></figure>
+		<div>
+			<button id="yumurta" type="button">
+				<img id="melez" src="g/m_piril.webp" alt="">
+				<svg viewBox="0 0 120 152" aria-hidden="true">
+					<defs><radialGradient id="kb" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#ffe3b4"/><stop offset="1" stop-color="#e7a76f"/></radialGradient></defs>
+					<g class="alt"><path d="M6 84L24 72L40 88L58 72L76 88L94 72L114 84C114 124 92 148 60 148S6 124 6 84Z" fill="url(#kb)"/><circle cx="38" cy="116" r="8" fill="#ff9d8a"/><circle cx="80" cy="122" r="6" fill="#7fd0e8"/><circle cx="92" cy="102" r="5" fill="#ff9d8a"/></g>
+					<g class="ust"><path d="M6 85L24 73L40 89L58 73L76 89L94 73L114 85C112 40 88 4 60 4S8 40 6 85Z" fill="url(#kb)"/><circle cx="46" cy="42" r="7" fill="#7fd0e8"/><circle cx="76" cy="54" r="9" fill="#ff9d8a"/><circle cx="62" cy="22" r="4" fill="#ff9d8a"/></g>
+				</svg>
+			</button>
+			<b id="sonuc" aria-live="polite" style="display:block;min-height:1.6em;font-size:24px;color:var(--altin)"></b>
+		</div>
+		<figure class="es2"><div><img id="es2" src="g/m_kivilcim.webp" alt=""></div><figcaption id="ad2"></figcaption></figure>
+	</div>
+	<button class="altin" id="sonraki" type="button"></button>
+</div></section>
+
+<section id="temalar" style="padding-bottom:60px"><div class="sar">
 	<h2 data-en="Build <em>your own</em> seabed">Denizin dibini <em>sen kur</em></h2>
 	<p data-en="A sunken ship, a kelp forest, a pearl bay. Pick a theme, then place corals, castles and lanterns wherever you like.">Batık gemi, yosun ormanı, inci koyu. Temanı seç; mercanları, kaleleri, fenerleri istediğin yere koy.</p>
 </div>
@@ -152,6 +234,27 @@ footer .sar { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: sp
 	</div>
 </div></section>
 
+<section id="rahatla"><div class="sar iki">
+	<div>
+		<h2 data-en="Take a <em>breath</em>">Bir <em>nefes</em> al</h2>
+		<p data-en="Relax mode hides every button and leaves you with the fish. Breathe with the ring, pick a tune, set a timer. When time is up, the music and the screen slowly fade.">Rahatlama modunda bütün düğmeler kaybolur, balıklarla baş başa kalırsın. Halkayla birlikte nefes al, müziğini seç, süreni kur. Süre dolunca müzik ve ekran yavaşça kısılır.</p>
+		<button class="altin" id="cal" type="button"></button>
+		<p style="margin-top:16px;color:var(--soluk)" data-en="From the game: “Salt Air at Midnight”">Oyundan: “Gece yarısı tuzlu rüzgâr”</p>
+		<audio id="muzik" src="g/gece_tuz.mp3" preload="none" loop></audio>
+	</div>
+	<div class="nefes"><i></i><i></i><span data-en="Breathe in">Nefes al</span><span data-en="Breathe out">Nefes ver</span></div>
+</div></section>
+
+<section id="sorular"><div class="sar sorular">
+	<h2 data-en="Questions">Merak edilenler</h2>
+	<details><summary data-en="When is it coming out?">Ne zaman çıkıyor?</summary><p data-en="We are testing it now. Android comes first, then iPhone.">Şu an deneme aşamasında. Önce Android'de, ardından iPhone'da çıkacak.</p></details>
+	<details><summary data-en="Is it free?">Ücretsiz mi?</summary><p data-en="Yes. There are optional purchases: a one-time Premium upgrade, pearl packs and a seasonal pass. You can play without buying anything.">Evet. İsteğe bağlı satın alımlar var: tek seferlik Premium, inci paketleri ve mevsim defterinin altın yolu. Hiçbir şey almadan da oynayabilirsin.</p></details>
+	<details><summary data-en="Are there ads?">Reklam var mı?</summary><p data-en="Only ones you choose to watch for a reward. Nothing pops up while you play, and there are no banners.">Yalnız ödül için kendin açtığın reklamlar var. Oyunun ortasında reklam çıkmaz, ekranda reklam şeridi durmaz.</p></details>
+	<details><summary data-en="Do fish die if I stay away?">Uğramazsam balıklarım ölür mü?</summary><p data-en="No. They get hungry and, after a long while, a little poorly. Feed them, clean the tank, and they recover.">Hayır. Acıkırlar, uzun süre geçerse biraz hastalanırlar. Besleyip suyu temizleyince düzelirler.</p></details>
+	<details><summary data-en="Does it work offline?">İnternetsiz oynanır mı?</summary><p data-en="Yes. You only need a connection for purchases, reward ads and cloud features.">Evet. İnternet yalnız satın alma, ödüllü reklam ve bulut özellikleri için gerekir.</p></details>
+	<details><summary data-en="Which phones and languages?">Hangi telefonlarda, hangi dillerde?</summary><p data-en="Android 7.0 and up, in English and Turkish.">Android 7.0 ve üstünde; Türkçe ve İngilizce.</p></details>
+</div></section>
+
 <section class="destek" id="destek"><div class="sar">
 	<h2 data-en="Write to us">Bize yaz</h2>
 	<p data-en="A question, an idea, something broken? We read every email.">Sorun, fikrin ya da çalışmayan bir şey mi var? Her e-postayı okuyoruz.</p>
@@ -166,8 +269,30 @@ const cev = [...document.querySelectorAll('[data-en]')].map(e => [e, e.innerHTML
 function dil(d) {
 	document.documentElement.lang = d;
 	for (const [e, tr, en] of cev) e.innerHTML = d === 'en' ? en : tr;
+	yuva(); calYaz();
 	dug.textContent = d === 'en' ? 'Türkçe' : 'English'; dug.lang = d === 'en' ? 'tr' : 'en';
 }
+const $ = i => document.getElementById(i), en = () => document.documentElement.lang === 'en';
+const CIFT = [[["pirpir","Pırpır","Flutter"],["kivilcim","Kıvılcım","Spark"],["piril","Pırıl","Twinkle"]],[["bulutcuk","Bulutçuk","Cloudlet"],["minnos","Minnoş","Cutie"],["pamukcuk","Pamukçuk","Puffheart"]],[["aydede","Aydede","Moonbeam"],["balonmoli","Balon moli","Balloon molly"],["dolunay","Dolunay","Full moon"]],[["melek","Melek","Angel"],["yelkenli","Yelkenli","Sailfin"],["yelkenmelek","Yelken melek","Sail angel"]],[["ponpon","Ponpon","Pompom"],["tavus","Tavus","Peacock"],["tulpon","Tülpon","Veilpuff"]]];
+let cift = 0, acik = false;
+function yuva() {
+	const c = CIFT[cift], n = en() ? 2 : 1;
+	['es1', 'es2', 'melez'].forEach((i, k) => $(i).src = 'g/m_' + c[k][0] + '.webp');
+	$('ad1').textContent = c[0][n]; $('ad2').textContent = c[1][n];
+	$('yuva').classList.toggle('cikti', acik);
+	$('sonuc').textContent = acik ? c[2][n] : '';
+	$('yumurta').setAttribute('aria-label', en() ? 'Hatch the egg' : 'Yumurtayı çatlat');
+	$('sonraki').textContent = en() ? (acik ? 'Another egg' : 'Hatch it') : (acik ? 'Başka bir yumurta' : 'Çatlat');
+}
+$('yumurta').onclick = () => { acik = true; yuva(); };
+$('sonraki').onclick = () => {
+	if (!acik) { acik = true; return yuva(); }
+	acik = false; $('yuva').classList.remove('cikti'); cift = (cift + 1) % CIFT.length; yuva();
+};
+const muz = $('muzik');
+function calYaz() { $('cal').textContent = muz.paused ? (en() ? 'Play the music' : 'Müziği çal') : (en() ? 'Pause' : 'Duraklat'); }
+$('cal').onclick = () => { muz.volume = .6; muz.paused ? muz.play().catch(() => {}) : muz.pause(); };
+muz.onplay = muz.onpause = calYaz;
 let sec = null; try { sec = localStorage.dil; } catch {}
 dil(sec || ((navigator.language || 'tr').startsWith('tr') ? 'tr' : 'en'));
 dug.onclick = () => { const d = document.documentElement.lang === 'en' ? 'tr' : 'en'; dil(d); try { localStorage.dil = d; } catch {} };
